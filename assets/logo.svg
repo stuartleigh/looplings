@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 347 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="loop">
+   <path d="M21 18Q12 46 15 70L45 66"/>
+   <ellipse cx="65" cy="51" rx="14" ry="18" transform="rotate(13 65 51)"/>
+   <ellipse cx="103" cy="51" rx="14" ry="18" transform="rotate(13 103 51)"/>
+   <path d="M132 36L127 87M132 46C158 10 178 74 132 64"/>
+  </g>
+  <g id="lings">
+   <path d="M178 15Q171 63 176 67M196 36L193 66M199 15L198 16M214 35L212 67Q216 33 233 34Q245 35 239 67M280 35Q265 23 255 44C245 68 270 71 280 49L282 35L279 70Q276 96 251 83M319 37C307 25 282 46 306 50C329 55 306 79 292 64"/>
+  </g>
+  <g id="word"><use href="#loop"/><use href="#lings"/></g>
+ </defs>
+ <g transform="translate(3 11) rotate(-3 165 49)" stroke="#202037">
+   <use href="#word" stroke-width="27" y="4"/>
+   <use href="#word" stroke-width="27"/>
+   <use href="#loop" stroke="#fffdf1" stroke-width="14"/>
+   <use href="#lings" stroke="#ffda4b" stroke-width="14"/>
+ </g>
+</svg>

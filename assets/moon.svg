@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-192 -192 384 384">
+  <radialGradient id="halo"><stop stop-color="#ffea9e" stop-opacity=".65"/><stop offset="1" stop-color="#ffe392" stop-opacity="0"/></radialGradient>
+  <g id="moon">
+   <circle r="192" fill="url(#halo)"/><circle r="96" fill="#ffedab" opacity=".1"/>
+   <circle r="80" fill="#ffdc83"/><circle cy="-4" cx="3" r="76" fill="#fff2b2"/>
+   <g fill="#ffdc83"><circle cx="-40" cy="-31" r="14"/><circle cx="-19" cy="-49" r="6"/><circle cx="37" cy="31" r="11"/><circle cx="48" cy="8" r="5"/></g>
+  </g>
+</svg>
