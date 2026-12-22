@@ -20,9 +20,9 @@ const face = () => blush + `<g class="eyes">${pair(eye(75,150))}</g>` + mouth(sm
 const bodyColors = { flower:'#82d888', mushroom:'#ffefc9' };
 const shadows = { cat:'#e2783e', bot:'#398bcf', bat:'#8c6dda', frog:'#66b657', bear:'#e46853', whale:'#37b8b3', bunny:'#9568df', chick:'#ffad39', mushroom:'#ffc884', flower:'#49b675', alien:'#55c8b7', dog:'#e7924c' };
 
-function body(id, color, night = false) {
-  const c = night ? (id === 'flower' ? '#4aa593' : color) : bodyColors[id] || color;
-  const dark = night ? '#20133542' : shadows[id];
+function body(id, color) {
+  const c = bodyColors[id] || color;
+  const dark = shadows[id];
   let belly = oval(110,253,29,26,white);
   if (id === 'cat') belly += path('M108 235L97 256H109L107 271L125 248H113L119 235Z','#ffbf37',3);
   if (id === 'bunny') belly += star(110,251,.74);
@@ -35,7 +35,7 @@ function body(id, color, night = false) {
     pair(path('M75 260Q72 281 59 290Q47 307 76 308Q103 310 101 281L101 260Z', c)) +
     pair(path('M68 207Q20 244 43 260Q61 275 82 221Z', c)) +
     path('M80 183Q56 220 56 253C56 302 164 302 164 253Q164 217 140 183Z',c) +
-    path('M59 251Q66 276 110 278Q152 278 161 249Q165 287 110 287T59 251',dark,0) + (night ? '' : belly);
+    path('M59 251Q66 276 110 278Q152 278 161 249Q165 287 110 287T59 251',dark,0) + belly;
 }
 
 function head(id,c) {
@@ -111,141 +111,51 @@ function head(id,c) {
 }
 
 export function character(id, icon = false, night = false) {
+  if (night) return costume(id,icon);
   const sound = sounds.find(s => s.id === id);
-  if (!night && sound.art) return `<img alt="" draggable="false" src="${icon && sound.icon || sound.art}">`;
-  const color = night ? nightColors[id] : sound.color;
+  if (sound.art) return `<img alt="" draggable="false" src="${icon && sound.icon || sound.art}">`;
+  const color = sound.color;
   const box = !icon ? '0 0 220 320' : id === 'bunny' ? '-17 -7 254 254' : '0 31 220 220';
   return `<svg viewBox="${box}" aria-hidden="true" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round">
-    ${icon ? '' : night ? costume(id,color) : body(id,color)}
-    <g class="head">${night ? nightHead(id,color) : head(id,color)}</g>
+    ${icon ? '' : body(id,color)}
+    <g class="head">${head(id,color)}</g>
   </svg>`;
 }
 
-// The night costumes share the same silhouettes and animation hooks as the day band.
-const nightColors = {
-  cat:'#50426c', bot:'#f48b45', bat:'#8154bd', frog:'#80c688',
-  bear:'#b28a85', whale:'#4789c3', bunny:'#a585d7', chick:'#ffba53',
-  mushroom:'#8753b7', flower:'#e45593', alien:'#65d5b9', dog:'#9086a5'
+// The same cutout supplies the stage figure and the portrait in the tray.
+// Values are [sheet number, horizontal center, full width, portrait size] in pixels.
+const costumes = {
+  cat:      [1,245,470,373],
+  bot:      [1,675,380,370],
+  bat:      [1,1105,458,405],
+  frog:     [1,1536,400,382],
+  bear:     [2,239,406,390],
+  whale:    [2,674,394,384],
+  bunny:    [2,1105,394,380],
+  chick:    [2,1547,394,390],
+  mushroom: [3,221,420,410],
+  flower:   [3,667,430,428],
+  alien:    [3,1112,398,359],
+  dog:      [3,1553,395,390]
 };
-const mint = '#9cffe0';
-const honey = '#ffdf70';
-const lilac = '#e4cdff';
-const blink = eyes => `<g class="eyes">${eyes}</g>`;
-const litEye = (x,y,light=honey) => oval(x,y,19,21,ink) + oval(x,y,13,15,light) +
-  oval(x,y,4,11,ink) + shine(x-5,y-6);
-const fangSmile = (y=168) => mouth(path(`M86 ${y}q24 30 48 0q-24 9-48 0`,ink,4) +
-  pair(path(`M91 ${y+2}l6 13 5-10Z`,white,1)),y+4);
-const wink = (x,y) => path(`M${x-12} ${y+3}q12-18 24 0`,'none',7);
-const spiral = (x,y) => `<g transform="translate(${x} ${y})" stroke="${ink}">` +
-  path('M0 0Q-6 2-4-4C-1-11 13-7 10 4C6 19-17 14-16-2Q-16-17 0-19','none',4) + '</g>';
-const skull = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})">` +
-  path('M-14 9C-39 4-26-26 0-25C26-26 39 4 14 9V20H-14Z',white,4) +
-  oval(-11,-3,7,8,ink) + oval(11,-3,7,8,ink) + path('M-4 12V20M4 12V20','none',3) + '</g>';
+const sheet = n => `./assets/masquerade/masquerade-${n}.webp`;
 
-function costume(id,c) {
-  const cape = pair(path('M103 213L29 186Q60 246 23 292L87 280Z','#9f3872') +
-    path('M109 216L49 204L84 246Z','#fa598f',3));
-  const emblems = {
-    cat: oval(110,229,12,12,honey,4) + path('M94 252L110 271L126 252Z','#ff677b',3),
-    frog: rect(83,233,54,33,6,'#35536b',4) + path('M110 237L99 251H108L105 263L122 246H112L117 237Z',mint,1),
-    bunny: path('M110 270C64 242 102 224 110 241C120 224 156 245 110 270Z','#fc80a5',4) + path('M103 246L117 258M117 246L103 258','none',3),
-    bot: rect(77,229,66,41,12,ink) + [0,1,2].map(i => rect(88+i*17,238,11,22,3,honey,0)).join(''),
-    flower: skull(110,259,.68),
-    bear: path('M62 242L154 227M65 262L158 248M78 277L154 265', 'none',12).replace('<path','<path stroke="#ffe8c4"'),
-    alien: oval(110,253,23,23,mint,4) + spiral(110,253),
-    mushroom: star(110,253,.82),
-    bat: skull(110,250,.85),
-    dog: path('M67 218L84 254L93 244L110 272L127 244L136 254L153 218Z',lilac),
-    whale: pair(oval(85,250,7,7,mint)) + oval(110,267,6,6,mint),
-    chick: path('M75 213Q86 257 110 226Q135 257 145 213Z','#bd58e0') + star(110,253,.7)
-  };
-  const wings = pair(path('M66 222Q45 180 5 197Q25 209 16 243Q35 226 49 262Z','#684295'));
-  return (['cat','dog'].includes(id) ? cape : id === 'bat' ? wings : '') +
-    body(id,c,true) + emblems[id];
+// Decode before revealing the scene so a slow connection doesn't leave empty spots.
+export function prepareCostumes() {
+  return Promise.all([sheet(1), sheet(2), sheet(3), './assets/masquerade/courtyard.webp'].map(src => {
+    const image = new Image();
+    image.src = src;
+    return image.decode();
+  }));
 }
 
-function nightHead(id,c) {
-  const round = path(headShape,c) + shade;
-  const cheeks = pair(oval(54,174,12,6,'#ff80ac'));
-  switch (id) {
-    case 'cat':
-      return path('M18 142C15 17 205 17 202 142',ink) +
-        path('M25 128C34 27 189 27 195 128','#9f5683',4) +
-        path('M28 127L36 65Q38 47 53 57L88 84Q110 79 132 84L167 57Q182 47 184 65L192 127Q215 216 110 216T28 127',c) +
-        pair(path('M45 110L49 73 72 92Q53 102 45 110','#fa79a1',0) +
-          rect(9,120,30,63,14,'#cd4275') + rect(21,116,20,71,9,'#773b72') +
-          oval(17,150,4,15,honey)) + shade +
-        path('M117 89A15 15 0 1 0 125 110Q101 112 117 89',honey,0) +
-        blink(pair(litEye(76,144))) + fangSmile() +
-        path('M105 159H115L110 164Z','#ffacc9',3) +
-        pair(path('M67 170L49 166M66 177L49 181','none',3));
-    case 'frog':
-      return pair(rect(7,144,31,17,3,'#94aec7',4)+rect(4,137,12,30,3,'#c9e7ff',4)) +
-        path('M28 144L32 102Q36 73 63 73H157Q184 73 188 102L192 144Q217 208 110 217Q3 208 28 144Z',c) +
-        path('M23 172Q37 192 110 192T197 172Q189 214 110 214T23 172','#b5e993',0) +
-        path('M32 110Q17 57 62 64Q86 52 113 63L146 49L140 61Q201 47 188 111L164 91L147 102L121 88L93 102L77 91L55 100L47 90Z','#363650') +
-        pair(oval(69,129,25,25,'#f5ffbb',4)) + blink(pair(eye(72,131))) +
-        pair(oval(103,151,3,3,ink)) + mouth(path('M71 169Q110 189 149 169M81 166L76 178M91 170L87 182M137 170L141 182','none',4));
-    case 'bunny':
-      return pair(path('M66 123C-6 8 63-42 88 60L97 117Z',c) +
-        path('M67 100C25 21 59 9 73 64L81 96Z','#ff96c4',0)) +
-        path('M46 46L80 32L87 49L51 64Z',lilac,4) + path('M49 56L83 41','none',3) +
-        round + star(47,92,.84) + path('M77 85Q119 114 160 94M101 89L97 103M117 94L116 107M133 95L134 108','none',3) +
-        oval(74,148,24,24,'#604675',5) + oval(74,148,18,18,ink) +
-        '<g stroke="#ffa3d3">' + path('M65 139L83 157M83 139L65 157') + '</g>' +
-        blink(litEye(146,148,mint)) + cheeks + mouth(path('M90 172Q110 186 130 172M98 172L95 182M110 174V185M122 172L125 182','none',4));
-    case 'bot':
-      return path('M95 94Q105 74 87 54L112 46Q128 62 122 94Z','#89c979') +
-        path('M116 78Q132 41 159 65Q148 91 116 78Z','#ade175',4) +
-        pair(rect(8,124,37,53,12,'#ba552f')) + rect(22,83,176,132,37,c) +
-        path('M46 98Q110 85 174 98M62 199Q110 210 158 199','none',4).replace('<path','<path stroke="#c85339"') +
-        rect(38,105,144,87,25,'#271d37') +
-        blink(pair(path('M55 148L75 118L92 148Z',honey,0))) +
-        '<g class="rest">' + path('M66 158L86 166L95 158L110 168L125 158L134 166L154 158L136 180L122 173L110 181L98 173L84 180Z',honey,0) +
-        '</g><g class="sing">' + rect(92,155,36,27,6,honey,0) + '</g>';
-    case 'flower':
-      return Array.from({length:10},(_,i) => `<g transform="rotate(${i*36} 110 144)">${oval(110,77,31,36,i%2 ? c : '#aa3e8c',5)}</g>`).join('') +
-        oval(110,144,84,84,c) + oval(110,144,69,69,'#542f64',5) +
-        path('M75 166C30 138 69 86 110 88C151 86 190 138 145 166L143 184Q110 204 77 184Z','#fff1d6') +
-        blink(pair(oval(84,138,18,20,ink)+oval(84,138,7,10,'#ff78b4')+shine(81,134))) +
-        path('M105 155L110 148L115 155Z',ink,2) +
-        mouth(path('M90 169Q110 180 130 169M100 169V178M120 169V178','none',4),171);
-    case 'bat':
-      return pair(path('M86 102Q53 28 20 60Q14 111 46 146Z',c) + path('M58 100L35 70L40 119Z','#f595c4',0)) +
-        round + pair(path('M112 114Q75 70 38 125Q69 116 80 146L110 163Z','#423158',0)) +
-        blink(pair(litEye(75,146,'#ff89bf'))) + fangSmile(172);
-    case 'bear':
-      return pair(oval(49,92,33,33,c,5) + oval(49,92,20,20,'#ffceb0')) + round +
-        path('M25 154Q22 75 121 79L184 122Z',ink) +
-        path('M29 132Q56 51 166 90L188 120Q105 89 29 132Z','#ffefce',4) +
-        path('M25 162L178 103L192 132L35 191Z','#e2c9a7',4) + blink(litEye(69,139)) +
-        path('M31 186L196 148Q202 167 186 185L61 211Z','#fff0ca',4) +
-        oval(110,175,27,21,'#ffdab9',3) + oval(110,168,11,7,ink) + mouth(path('M101 181Q110 188 119 181','none',3),180);
-    case 'whale':
-      return path('M110 94Q108 20 168 54Q178 59 171 76','none',7) +
-        oval(171,75,19,19,mint,5) + shine(166,68) + round +
-        path('M28 173Q110 134 192 173Q180 214 110 213T28 173','#ace9ee',0) +
-        blink(pair(litEye(74,142,mint))) + fangSmile() + pair(oval(49,165,5,5,mint));
-    case 'chick':
-      return round + blink(wink(73,149) + litEye(147,149,'#ff974e')) +
-        cheeks + mouth(path('M91 163L110 151L129 163L110 179Z','#ff973d',4)) +
-        path('M42 106L81 39L147 32L118 57L153 89Z','#47346f') +
-        path('M50 91L142 74L151 90L44 106Z','#e06199',3) +
-        path('M19 115Q53 75 177 81Q220 84 175 98L42 121Q10 125 19 115Z','#62438c') + star(97,86,.65);
-    case 'mushroom':
-      return path('M39 129Q110 57 181 129L190 212L162 198L141 216L111 202L87 216L61 198L31 212Z','#c9f4e6') +
-        blink(pair(oval(76,155,12,19,ink))) + mouth(oval(110,177,8,12,ink),176) +
-        path('M110 50Q33 50 15 117Q7 153 53 133Q105 110 167 133Q213 153 205 117Q187 50 110 50Z',c) +
-        pair(oval(52,105,14,13,mint)) + skull(110,87,1);
-    case 'alien':
-      return pair(path('M85 98L68 62') + oval(66,58,12,12,'#fb76bd',5)) +
-        round + oval(110,134,41,41,lilac,5) +
-        blink('<g transform="translate(-110 -131) scale(2)">' + spiral(110,134) + '</g>') +
-        cheeks + fangSmile(184);
-    case 'dog':
-      return pair(path('M32 134L30 52L89 94Z',c) + path('M43 98L44 73L70 95Z','#f18aaa',0)) +
-        round + path('M75 88L64 57L102 74L117 43L133 74L161 59L149 88',c) +
-        pair(path('M54 153L13 145L33 176L16 182L69 206Z',lilac,4)) +
-        oval(110,173,43,32,lilac) + blink(pair(litEye(75,139))) + oval(110,161,12,8,ink) + fangSmile(178);
-  }
+function costume(id, icon) {
+  const [number,center,width,portrait] = costumes[id];
+  const w = icon ? portrait : width;
+  const h = icon ? portrait : 887;
+  const offset = 100 * (w/2 - center) / w;
+  const sheetWidth = 1774;
+  return `<div class="costume" style="aspect-ratio:${w}/${h}">
+    <img alt="" draggable="false" src="${sheet(number)}" style="width:${100 * sheetWidth / w}%;left:${offset}%">
+  </div>`;
 }

@@ -1,6 +1,6 @@
 import { Band } from './audio.js';
 import { sounds, startingMix, groups } from './sounds.js';
-import { character } from './characters.js';
+import { character, prepareCostumes } from './characters.js?v=masquerade';
 import { icon } from './icons.js';
 
 const $ = selector => document.querySelector(selector);
@@ -46,6 +46,7 @@ const slots = lineup.map((_,i) => {
   slot.style.setProperty('--delay', -i * 1.07 + 's');
   stage.append(slot);
   slot.onclick = () => {
+    if (busy) return;
     if (selected) assign(selected,i);
     else if (lineup[i]) showControls(i);
     else {
@@ -144,8 +145,10 @@ function animate() {
     const bob = moving ? Math.cos(time * 2 * Math.PI) : 0;
     const tilt = moving ? Math.sin(time * Math.PI) * (i % 2 ? -1 : 1) : 0;
     const actor = slot.firstElementChild;
-    actor.style.setProperty('--bob',bob.toFixed(3));
-    actor.style.setProperty('--tilt',tilt.toFixed(3));
+    if (!band.night) {
+      actor.style.setProperty('--bob',bob.toFixed(3));
+      actor.style.setProperty('--tilt',tilt.toFixed(3));
+    }
     const singing = !!moving && band.isSinging(lineup[i]);
     actor.classList.toggle('singing', singing);
     const note = slot.querySelector('.note');
@@ -195,10 +198,14 @@ mode.onclick = async () => {
   cancelDrag();
   selected = null;
   try {
+    if (!band.night) {
+      hint.textContent = 'Lighting the lanterns…';
+      await prepareCostumes();
+    }
     await band.switchMode(audible());
     const night = band.night;
     document.body.classList.toggle('night',night);
-    document.querySelector('meta[name=theme-color]').content = night ? '#141236' : '#75d4ff';
+    document.querySelector('meta[name=theme-color]').content = night ? '#102630' : '#75d4ff';
     mode.innerHTML = icon(night ? 'sun' : 'moon');
     mode.ariaPressed = String(night);
     mode.title = night ? 'Switch to daytime' : 'Switch to spooky mode';
@@ -210,7 +217,7 @@ mode.onclick = async () => {
       'Daytime • Tap the moon for spooky mode';
   } catch (error) {
     console.error(error);
-    hint.textContent = 'Could not switch music. Check your audio files and try again.';
+    hint.textContent = 'Could not load the new scene. Please try again.';
   } finally {
     busy = false;
   }
@@ -303,7 +310,7 @@ for (const tile of tiles) {
       if (Math.hypot(x-drag.startX,y-drag.startY) < 6) return;
       drag.ghost = document.createElement('div');
       drag.ghost.className = 'tile ghost';
-      drag.ghost.style.background = getComputedStyle(tile).backgroundColor;
+      drag.ghost.style.setProperty('--color',tile.style.getPropertyValue('--color'));
       drag.ghost.innerHTML = character(id,true,band.night);
       document.body.append(drag.ghost);
     }

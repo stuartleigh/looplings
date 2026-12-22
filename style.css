@@ -238,47 +238,134 @@ header button:active,.tile:active { transform:translateY(3px) }
 
 #mode { color:#ffec9c; background:#413a76; box-shadow:inset 0 -4px #312757,0 4px var(--ink) }
 #mode svg { width:58% }
-.night main {
-  --scene:100% 100%;
-  --moon:min(24vw,40vh);
-  --moon-x:28.5vw;
-  --moon-y:21.15svh;
-  background-image:url(./assets/midnight.svg),url(./assets/moon.svg),
-    linear-gradient(#141236,#433783 21%,#9852b8 43%,#ff978c 59%,#17162e 60%);
-  background-size:var(--scene),var(--moon) var(--moon),var(--scene);
-  background-position:center top,calc(var(--moon-x) - var(--moon)/2) calc(var(--moon-y) - var(--moon)/2),center top;
-  background-color:#17162e;
-  --paper:#eee6ff;
-  --gold:#ffc961;
-  --ink:#16142c;
-}
-.night #mode { color:#522b51; background:#ffcb66; box-shadow:inset 0 -4px #f89551,0 4px var(--ink) }
-.night h1 { filter:drop-shadow(0 0 2px #f3d5ff) }
-.night .tray {
-  color:#f5edff;
-  background:#353053;
-  box-shadow:inset 0 0 0 2px #8e80bb, inset 0 -7px #231f3f, 0 5px #121023;
-}
-.night .group + .group::before { border-color:#665f8f }
-.night .hint, .night .note { color:#f9ecff }
-.night .tile { background:color-mix(in srgb, var(--color) 48%, #73669c) }
-.night .tile > span { background:#ffe088; color:#241e43; border:1px solid }
-.night .slot::before { background:#13122b7a }
-.night .slot:not(.silent,.target,.picked,.empty) .actor { filter:drop-shadow(0 0 3px #ecceff69) }
-.night .slot.empty .actor { background:#dfd3fc; border-color:#645290 }
-.night button:focus-visible { outline-color:#fdb6f5 }
-@media (prefers-reduced-motion:no-preference) {
-  .night .head { animation:appear .35s ease-out }
-  @keyframes appear { from { opacity:.6 } to { opacity:1 } }
-}
 @media(max-width:580px) and (orientation:landscape) {
   header { --btn:30px; padding-inline:2% }
   h1 { width:24vw }
   .utility,.transport { gap:5px }
 }
+
+/* The court is a landscape scene. Keep the horizon behind the performers. */
+.night main {
+  --ink:#0d1b21;
+  --paper:#fff2d9;
+  --gold:#f0bd6e;
+  --brass:#d3af77;
+  background:
+    linear-gradient(transparent 56%,#08131736 69%,#081317dc 100%),
+    url(./assets/masquerade/courtyard.webp) center 45% / cover no-repeat #102630;
+}
+.night h1 { filter:drop-shadow(0 3px 6px #071923ba) }
+.night header button:not(:where(#mute)), .night .bubble {
+  color:var(--paper);
+  background:linear-gradient(#263e46,#0d1c22);
+  border:2px solid var(--brass);
+  box-shadow:inset 0 0 0 2px #0e1a1d,0 3px 6px #04101380;
+}
+.night header #mode,.night header #play {
+  background:linear-gradient(#ffe2a2,#e5a746);
+  color:#1a2729; border-color:#ffe6b2;
+  box-shadow:inset 0 0 0 2px #956333,0 3px 6px #04101380;
+}
+.night .bubble button:is([aria-pressed=true],:hover) { color:var(--ink) }
+.night .volume input { accent-color:var(--gold) }
+.night button:focus-visible { outline-color:#fff0c6 }
+.night .tray {
+  color:var(--paper);
+  background:linear-gradient(#1c343bea,#0b171bec);
+  border:2px solid var(--brass);
+  border-radius:clamp(16px,1.6vw,26px);
+  box-shadow:inset 0 0 0 4px #102128,inset 0 0 0 5px #e6c59744,0 7px 18px #0007;
+  backdrop-filter:blur(9px);
+}
+.night .group + .group::before { border-left:1px solid #e6c59766 }
+.night h2 svg,.night .note { color:#ffcf84 }
+.night .hint { color:#fff3db; text-shadow:0 1px 4px #020506 }
+.night .tile {
+  background:radial-gradient(ellipse at bottom, color-mix(in srgb,var(--color) 35%,#2a4046),#0c191e);
+  border:1.5px solid #789197;
+  border-radius:18%;
+  box-shadow:inset 0 1px 8px #0006,0 2px 3px #0006;
+}
+.night .tile.used { border-color:var(--gold); box-shadow:0 0 0 1px var(--gold) }
+.night .tile > span { color:var(--ink); background:#ffd790; border:1px solid }
+.night .tile > b { color:#f6eada }
+.costume { position:relative; overflow:hidden; pointer-events:none }
+.costume img { position:absolute; top:0; height:auto; max-width:none; aspect-ratio:auto; object-fit:fill }
+.tile .costume { width:100%; border-radius:inherit }
+.night .stage { width:min(79vw,142svh,1660px); bottom:33.7% }
+.night .slot { width:20%; height:min(44svh,29vw,600px); aspect-ratio:auto; display:flex; justify-content:center; align-items:flex-end }
+.night .slot:not(.empty) .actor { height:100%; display:flex; justify-content:center; transform:none }
+.actor .costume { height:100%; flex:none; transition:filter .16s }
+.night .slot::before {
+  width:84%; left:8%; bottom:-2%; height:7%;
+  background:radial-gradient(ellipse,#02090afc 8%,#060c11a6 37%,transparent 70%);
+}
+.night .slot.empty .actor { background:#f3e8d8cc; border-color:#514534 }
+.night .slot .badge { left:auto; z-index:1 }
+.night .slot.picked .actor,.night .slot.target .actor { filter:drop-shadow(0 0 7px #fff0b9) }
+.night .slot:hover { transform:none }
+.night .slot:not(.silent)::after {
+  position:absolute; inset:-5% -12% -4%; content:""; z-index:-1; opacity:0;
+  background:radial-gradient(ellipse 55% 7% at 50% 95%,#ffdb8e99,transparent 82%),
+    radial-gradient(ellipse at center,#ffdd9499,transparent 65%);
+  transition:opacity .25s;
+}
+.night .slot:has(.singing)::after { opacity:1 }
+.night .slot:not(.silent):hover .costume,.night .actor.singing .costume { filter:brightness(1.14) }
+.night .note { right:0; top:32%; filter:drop-shadow(0 1px 3px #301900) }
+@media(max-aspect-ratio: 4/3) {
+  .night main { background-position:center, 34% 45% }
+  .night .stage { width:92vw }
+  .night .slot { height:33vw }
+}
 @media(max-aspect-ratio:1/1) {
-  .night main { --scene:160% 100%; --moon:min(35vw,33vh); --moon-x:15.6vw; --moon-y:23svh }
+  .night .stage { bottom:39% }
+  .night main {
+    background-size:100% 100%,auto 85%;
+    background-position:center,37% top;
+    background-image:linear-gradient(transparent 57%,#102630 85%),url(./assets/masquerade/courtyard.webp);
+  }
 }
 @media(max-aspect-ratio:3/4) {
-  .night main { --scene:151% 71%; --moon:min(43vw,26vh); --moon-x:17.5vw; --moon-y:16.4svh }
+  .night main {
+    background-size:100% 100%,auto 73%;
+    background-position:center,35% top;
+    background-image:linear-gradient(transparent 51%,#0a1b22 73%),url(./assets/masquerade/courtyard.webp);
+  }
+  .night .stage { width:min(94vw,55svh); bottom:38.5% }
+  .night .slot { width:33.33%; height:min(44vw,20svh) }
+  .night .slot:nth-child(n+4) { margin-top:-4% }
+}
+@media(max-aspect-ratio:3/4) and (max-height:750px) {
+  .night .stage { bottom:40.5% }
+  .night .slot { height:18.5svh }
+}
+@media(max-height:499px) and (orientation:landscape) {
+  .night .stage { bottom:35% }
+  .night .slot { height:min(41svh,30vw) }
+}
+
+
+/* Warm embers at different depths, outside the hit areas and reading order. */
+@media (prefers-reduced-motion:no-preference) {
+  .night main::before,.night main::after {
+    content:"";
+    position:absolute; pointer-events:none; z-index:-1;
+    top:60%; left:0; width:3px; height:3px; border-radius:50%;
+    color:#ffdf99;
+    box-shadow:7vw -9vh,17vw 1vh,23vw -21vh,34vw -4vh,36vw -9vh,44vw -13vh,
+      53vw -24vh,58vw -1vh,67vw -8vh,72vw -21vh,76vw -7vh,93vw -19vh;
+    filter:drop-shadow(0 0 3px #ffd069) drop-shadow(0 0 7px #ffa84f);
+    animation:embers 9s infinite ease-in-out;
+  }
+  .night main::after {
+    top:52%; left:4%; width:2px; height:2px;
+    animation-duration:13s; animation-delay:-5s;
+  }
+  @keyframes embers {
+    0% { transform:translate(-1vw,3vh); opacity:0 }
+    35% { transform:translate(1vw,-5vh); opacity:.8 }
+    70% { transform:translate(-.5vw,-11vh); opacity:.55 }
+    100% { transform:translate(2vw,-21vh); opacity:0 }
+  }
 }
