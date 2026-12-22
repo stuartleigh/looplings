@@ -1,20 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 347 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -9 565 138" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <title>Sprunki Kids</title>
  <defs>
-  <g id="loop">
-   <path d="M21 18Q12 46 15 70L45 66"/>
-   <ellipse cx="65" cy="51" rx="14" ry="18" transform="rotate(13 65 51)"/>
-   <ellipse cx="103" cy="51" rx="14" ry="18" transform="rotate(13 103 51)"/>
-   <path d="M132 36L127 87M132 46C158 10 178 74 132 64"/>
+  <g id="sprunki">
+   <path d="M58 22C37 7 7 30 29 40L46 47C72 58 38 89 17 66"/>
+   <path d="M78 35L73 93M77 53C85 24 118 29 108 58C103 74 86 78 77 69"/>
+   <path d="M131 34L128 72M130 53Q140 31 155 34"/>
+   <path d="M174 35C161 93 196 75 203 50M206 34L202 71"/>
+   <path d="M228 34L225 72Q233 30 250 34Q263 36 255 71"/>
+   <path d="M284 15L278 72M308 32L281 54M291 47L310 71"/>
+   <path d="M334 35L330 71M337 13L336 14"/>
   </g>
-  <g id="lings">
-   <path d="M178 15Q171 63 176 67M196 36L193 66M199 15L198 16M214 35L212 67Q216 33 233 34Q245 35 239 67M280 35Q265 23 255 44C245 68 270 71 280 49L282 35L279 70Q276 96 251 83M319 37C307 25 282 46 306 50C329 55 306 79 292 64"/>
+  <g id="kids">
+   <path d="M379 16L373 72M416 16L375 50M392 37L416 71"/>
+   <path d="M439 34L435 70M441 12L441 13"/>
+   <path d="M492 41C475 22 451 48 459 65C466 79 487 71 492 49M496 14L490 71"/>
+   <path d="M541 36C523 26 503 48 525 53C550 58 528 83 508 69"/>
   </g>
-  <g id="word"><use href="#loop"/><use href="#lings"/></g>
+  <g id="word"><use href="#sprunki"/><use href="#kids"/></g>
  </defs>
- <g transform="translate(3 11) rotate(-3 165 49)" stroke="#202037">
-   <use href="#word" stroke-width="27" y="4"/>
-   <use href="#word" stroke-width="27"/>
-   <use href="#loop" stroke="#fffdf1" stroke-width="14"/>
-   <use href="#lings" stroke="#ffda4b" stroke-width="14"/>
+ <g transform="translate(0 3) rotate(-1.5 280 60)" stroke="#202037">
+  <use href="#word" stroke-width="31" y="5"/>
+  <use href="#word" stroke-width="31"/>
+  <use href="#sprunki" stroke="#fffdf1" stroke-width="17"/>
+  <use href="#kids" stroke="#ffda4b" stroke-width="17"/>
  </g>
 </svg>

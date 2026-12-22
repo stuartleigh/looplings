@@ -48,7 +48,7 @@ header {
   padding:0 3.5%;
   z-index:4;
 }
-h1 { width:clamp(165px,min(20vw,34vh),325px); transform:rotate(-4deg) }
+h1 { width:clamp(172px,min(24vw,41vh),390px); transform:rotate(-4deg) }
 .transport,.utility,.bubble { display:flex; align-items:center; gap:clamp(8px,1.2vw,20px) }
 .utility { justify-self:end; position:relative }
 header button,.bubble,dialog {
@@ -176,7 +176,7 @@ header button:active,.tile:active { transform:translateY(3px) }
 @media(max-aspect-ratio:1/1) {
   main { min-height:560px; background-size:160% 100% }
   header { top:2%; --btn:clamp(38px,7vw,52px); padding:0 5%; grid-template-columns:1fr auto }
-  h1 { width:min(44vw,246px) }
+  h1 { width:min(45vw,280px) }
   .transport { grid-row:2; grid-column:1/-1; justify-self:center; margin-top:1vh; gap:18px }
   .utility { grid-row:1; grid-column:2 }
   .stage { width:min(97vw,87vh); bottom:38% }

@@ -1,6 +1,6 @@
-# Looplings
+# Sprunki Kids
 
-[Play Looplings](https://stuartleigh.github.io/looplings/) · [Start in Spooky mode](https://stuartleigh.github.io/looplings/?mode=spooky)
+[Play Sprunki Kids](https://stuartleigh.github.io/sprunki-kids/) · [Start in Spooky mode](https://stuartleigh.github.io/sprunki-kids/?mode=spooky)
 
 A five-piece browser band with 12 original sounds. Press play, then drag a sound onto a performer or select a sound and tap a spot. Select a performer to mute, solo or remove them. Shuffle picks a new band. Reset stops playback and restores the starting lineup.
 
@@ -20,7 +20,7 @@ Open [the local mixer](http://127.0.0.1:4173/). No install, build step or API ke
 
 ## Deployment
 
-GitHub Pages publishes the root of `main` at [stuartleigh.github.io/looplings](https://stuartleigh.github.io/looplings/). Push changes to that branch to update the game. Keep the asset URLs relative and include `.nojekyll` so GitHub serves the static files directly.
+GitHub Pages publishes the root of `main` at [stuartleigh.github.io/sprunki-kids](https://stuartleigh.github.io/sprunki-kids/). Push changes to that branch to update the game. Keep the asset URLs relative and include `.nojekyll` so GitHub serves the static files directly.
 
 ## Swap sounds or artwork
 
