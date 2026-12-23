@@ -1,10 +1,11 @@
 import { Band } from './audio.js';
 import { sounds, startingMix, groups } from './sounds.js';
-import { character, prepareCostumes } from './characters.js?v=masquerade';
+import { character, prepareCostumes } from './characters.js?v=spring';
 import { icon } from './icons.js';
 
 const $ = selector => document.querySelector(selector);
 const band = new Band();
+if (new URLSearchParams(location.search).get('mode') === 'spooky') await band.switchMode([]);
 const stage = $('.stage');
 const tray = $('.tray');
 const hint = $('.hint');
@@ -43,7 +44,6 @@ const tiles = [...tray.querySelectorAll('button')];
 const slots = lineup.map((_,i) => {
   const slot = document.createElement('button');
   slot.className = 'slot';
-  slot.style.setProperty('--delay', -i * 1.07 + 's');
   stage.append(slot);
   slot.onclick = () => {
     if (busy) return;
@@ -140,15 +140,12 @@ function animate() {
   cancelAnimationFrame(frame);
   const phase = band.phase;
   slots.forEach((slot,i) => {
-    const time = phase - i * .024;
     const moving = band.playing && lineup[i] && !slot.classList.contains('silent');
-    const bob = moving ? Math.cos(time * 2 * Math.PI) : 0;
-    const tilt = moving ? Math.sin(time * Math.PI) * (i % 2 ? -1 : 1) : 0;
     const actor = slot.firstElementChild;
-    if (!band.night) {
-      actor.style.setProperty('--bob',bob.toFixed(3));
-      actor.style.setProperty('--tilt',tilt.toFixed(3));
-    }
+    // A short hop on alternate beats, with a rest between landings.
+    const beat = (phase + i) % 2;
+    const lift = moving && !band.night && beat < .6 ? 4 * (beat/.6) * (1 - beat/.6) : 0;
+    slot.style.setProperty('--lift',lift.toFixed(3));
     const singing = !!moving && band.isSinging(lineup[i]);
     actor.classList.toggle('singing', singing);
     const note = slot.querySelector('.note');
@@ -191,6 +188,15 @@ function togglePlayback() {
 }
 play.onclick = togglePlayback;
 
+function showScene() {
+  const night = band.night;
+  document.body.classList.toggle('night',night);
+  document.querySelector('meta[name=theme-color]').content = night ? '#102630' : '#75d4ff';
+  mode.innerHTML = icon(night ? 'sun' : 'moon');
+  mode.ariaPressed = String(night);
+  mode.title = night ? 'Switch to daytime' : 'Switch to spooky mode';
+}
+
 mode.onclick = async () => {
   if (busy) return;
   busy = true;
@@ -198,22 +204,15 @@ mode.onclick = async () => {
   cancelDrag();
   selected = null;
   try {
-    if (!band.night) {
-      hint.textContent = 'Lighting the lanterns…';
-      await prepareCostumes();
-    }
+    hint.textContent = band.night ? 'Opening the meadow…' : 'Lighting the lanterns…';
+    await prepareCostumes(!band.night);
     await band.switchMode(audible());
-    const night = band.night;
-    document.body.classList.toggle('night',night);
-    document.querySelector('meta[name=theme-color]').content = night ? '#102630' : '#75d4ff';
-    mode.innerHTML = icon(night ? 'sun' : 'moon');
-    mode.ariaPressed = String(night);
-    mode.title = night ? 'Switch to daytime' : 'Switch to spooky mode';
+    showScene();
     for (const tile of tiles) {
       tile.innerHTML = tileContents(tile.dataset.id);
     }
     update();
-    hint.textContent = night ? 'Spooky mode • Tap the sun to bring back daylight' :
+    hint.textContent = band.night ? 'Spooky mode • Tap the sun to bring back daylight' :
       'Daytime • Tap the moon for spooky mode';
   } catch (error) {
     console.error(error);
@@ -369,6 +368,5 @@ document.addEventListener('keydown',e => {
     togglePlayback();
   }
 });
+showScene();
 update();
-
-if (new URLSearchParams(location.search).get('mode') === 'spooky') mode.click();

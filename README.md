@@ -36,9 +36,11 @@ The daytime sound bank lives in `sounds.js`. Keep the IDs and order to retain th
 ```
 
 - **file** replaces the generated loop. Use seamless 4/4 audio starting on the first downbeat. The built-in parts run for 16 beats at 104 BPM (about 9.231 seconds). Audio with a different duration is resampled to fit, which changes pitch.
-- **art** replaces the full performer. A transparent SVG or PNG at a 220 × 320 aspect ratio works well. Keep the feet near the lower edge. Imported artwork bobs with the beat. The built-in SVGs also have separate head, eye and mouth animations.
+- **art** replaces the full performer. Use a transparent full-length image about twice as tall as it is wide. Keep the feet near the lower edge.
 - **icon** optionally replaces the tray thumbnail. Use a square image with a transparent background.
 
-Spooky mode uses a moonlit courtyard and 12 masquerade costumes in `assets/masquerade/`. Each transparent WebP sheet holds four performers. The `costumes` table in `characters.js` specifies each full-body crop and portrait in pixels, so the same art appears in the tray and on stage. The arrangements in `midnight.js` run for 12 seconds per loop. The individual parts trigger stage lighting and musical notes while the masks stay still.
+The daytime band wears spring outfits in a sunny meadow (`assets/daytime/`). The performers hop on alternate beats unless reduced motion is enabled. Spooky mode uses a moonlit courtyard and 12 masquerade costumes (`assets/masquerade/`). Both modes use musical notes and lighting to show which performer is playing.
+
+Each transparent WebP sheet holds four performers. The `daylight` and `masquerade` tables in `characters.js` specify the full-body and portrait crops in pixels. The Spooky arrangements in `midnight.js` run for 12 seconds per loop.
 
 Only include files you have permission to publish. No external art, audio, libraries or fonts are fetched by the game.
